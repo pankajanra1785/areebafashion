@@ -1,0 +1,35 @@
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# IMPORTANT: no RewriteBase — works for both
+#   localhost:8888/areeba/  AND  https://areebafashion.com/
+
+# Admin / install first
+RewriteRule ^admin/?$ admin/index.php [L,QSA]
+RewriteRule ^install/?$ install/index.php [L,QSA]
+
+RewriteRule ^feeds/google-merchant\.xml$ feeds/google-merchant.php [L,QSA]
+RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+RewriteRule ^robots\.txt$ robots.php [L,QSA]
+
+# Block sensitive dirs
+RewriteRule ^(config|database|app)(/|$) - [F,L]
+
+# Real files (product images, css, js)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Pretty URLs → front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [L,QSA]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/jpeg .jpg .jpeg
+  AddType image/png .png
+  AddType image/svg+xml .svg
+</IfModule>

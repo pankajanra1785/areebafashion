@@ -1,0 +1,13 @@
+# Allow product / media files to be served publicly
+<IfModule mod_authz_core.c>
+  Require all granted
+</IfModule>
+Options -Indexes
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/jpeg .jpg .jpeg
+  AddType image/png .png
+  AddType image/gif .gif
+  AddType image/svg+xml .svg
+</IfModule>

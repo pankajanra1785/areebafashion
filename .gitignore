@@ -1,0 +1,6 @@
+areeba-ONESHOT-domain-v4.zip
+config/config.php
+install/installed.lock
+uploads/products/*
+!uploads/products/.gitkeep
+.DS_Store

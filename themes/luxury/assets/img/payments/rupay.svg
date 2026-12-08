@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 32" role="img" aria-label="RuPay">
+  <rect width="72" height="32" rx="5" fill="#fff"/>
+  <text x="8" y="20" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#1B4F9C">RuPay</text>
+  <path d="M54 10c4 0 8 2.5 8 6s-4 6-8 6c1.8-1.5 3-3.6 3-6s-1.2-4.5-3-6z" fill="#E87722"/>
+  <path d="M52 10c4 0 8 2.5 8 6s-4 6-8 6c1.8-1.5 3-3.6 3-6s-1.2-4.5-3-6z" fill="#097A45"/>
+</svg>

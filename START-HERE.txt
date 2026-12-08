@@ -1,0 +1,69 @@
+================================================================================
+AREEBA FASHION — ONE-SHOT DOMAIN INSTALL (v4)
+Products + images included. MariaDB / CyberPanel compatible.
+================================================================================
+
+LOCAL FIX: .htaccess ab RewriteBase ke bina hai — localhost /areeba/ aur
+domain root dono pe pretty URLs chalenge.
+
+--------------------------------------------------------------------------------
+FRESH INSTALL (recommended for domain)
+--------------------------------------------------------------------------------
+1) Is ZIP ko extract karke PURE files domain root (public_html) pe upload karo
+   - uploads/products/ folder zaroori hai (500+ images)
+   - database/catalog-data.sql zaroori hai
+
+2) CyberPanel → MySQL: database + user banao, ALL PRIVILEGES do
+
+3) Browser: https://areebafashion.com/install/
+   - Host: localhost
+   - Port: 3306
+   - DB name / user / pass: cPanel wale
+   - Prefix: af_
+   - Site URL: https://areebafashion.com   (trailing slash mat do)
+   - Admin email + password set karo
+
+4) Installer automatically:
+   - tables banayega
+   - FULL catalog (100+ products WITH image paths) import karega
+   - admin account banayega
+
+5) CyberPanel → Manage → Rewrite → Enable → paste (CYBERPANEL-REWRITE.txt):
+
+RewriteEngine On
+RewriteRule ^/?admin/?$ /admin/index.php [L,QSA]
+RewriteRule ^/?install/?$ /install/index.php [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^/?(.*)$ /index.php?route=$1 [L,QSA]
+
+   Save + Restart LiteSpeed
+
+6) Test:
+   https://areebafashion.com/
+   https://areebafashion.com/shop
+   https://areebafashion.com/product/women-maroon-star-print-night-suit-set
+   https://areebafashion.com/admin/
+
+7) Security: install/ folder delete/protect karo
+   Admin → Settings → Razorpay LIVE keys
+
+--------------------------------------------------------------------------------
+AGAR PEHLE SE BROKEN INSTALL HAI
+--------------------------------------------------------------------------------
+A) Fresh: delete config/config.php + install/installed.lock, phir /install/ dubara
+
+B) Ya repair:
+   https://areebafashion.com/install/import-catalog.php?key=AUTH_KEY_FROM_CONFIG
+   (config.php → security.auth_key)
+   Success ke baad import-catalog.php DELETE karo
+
+--------------------------------------------------------------------------------
+IMPORTANT
+--------------------------------------------------------------------------------
+- Demo seed products (maroon-star-night-suit without images) ab default nahi aate
+- Real catalog slug example:
+  /product/women-maroon-star-print-night-suit-set
+- Agar images 404: uploads/products/ upload incomplete hai — poora folder dubara upload karo
+
+================================================================================

@@ -1,0 +1,66 @@
+================================================================================
+FIX: Product 404 / missing images on areebafashion.com
+================================================================================
+
+LIVE CHECK (already verified):
+- https://areebafashion.com/product/maroon-star-night-suit  → HTTP 200 (PAGE WORKS)
+- https://areebafashion.com/admin/ → redirects to login (ADMIN WORKS)
+- Image FILES exist under /uploads/products/ (HTTP 200)
+
+REAL PROBLEM:
+Installer ne DEMO seeds laga diye (maroon-star-night-suit, image=NULL).
+Full catalog SQL import nahi hua. Isliye placeholder dikhta hai.
+Demo slug ≠ real catalog slug
+  demo:  /product/maroon-star-night-suit
+  real:  /product/women-maroon-star-print-night-suit-set
+
+--------------------------------------------------------------------------------
+OPTION A — One-click import (recommended)
+--------------------------------------------------------------------------------
+1) Upload these from latest package if missing:
+   - database/full-store-export.sql
+   - install/import-catalog.php
+
+2) Open config/config.php → copy security.auth_key value
+
+3) Browser me kholo:
+   https://areebafashion.com/install/import-catalog.php?key=PASTE_AUTH_KEY_HERE
+
+4) Success ke baad YE FILE DELETE karo:
+   install/import-catalog.php
+
+5) Test real product:
+   https://areebafashion.com/product/women-maroon-star-print-night-suit-set
+
+--------------------------------------------------------------------------------
+OPTION B — phpMyAdmin
+--------------------------------------------------------------------------------
+1) phpMyAdmin → your DB
+2) Drop tables: af_products, af_product_images, af_product_variants,
+   af_categories, af_banners, af_pages  (only these)
+3) Import: database/full-store-export.sql
+   (agar CREATE DATABASE / USE areeba error de to un lines ko SQL se hata kar import)
+
+--------------------------------------------------------------------------------
+CyberPanel Rewrite (agar /admin ya pretty URL tootey)
+--------------------------------------------------------------------------------
+Manage → Rewrite → ONLY these rules (duplicate .htaccess+panel se conflict ho sakta hai):
+
+RewriteEngine On
+RewriteRule ^/?admin/?$ /admin/index.php [L,QSA]
+RewriteRule ^/?install/?$ /install/index.php [L,QSA]
+RewriteRule ^/?feeds/google-merchant\.xml$ /feeds/google-merchant.php [L,QSA]
+RewriteRule ^/?sitemap\.xml$ /sitemap.php [L,QSA]
+RewriteRule ^/?robots\.txt$ /robots.php [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^/?(.*)$ /index.php?route=$1 [L,QSA]
+
+Save + Restart LiteSpeed.
+
+Agar panel me rules ON hain to root .htaccess rewrite duplicate mat rakho
+(ya panel rules hata kar sirf .htaccess use karo) — ek hi jagah.
+
+--------------------------------------------------------------------------------
+After catalog import, homepage products me images aa jayengi.
+================================================================================

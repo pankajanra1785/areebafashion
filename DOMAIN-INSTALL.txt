@@ -1,0 +1,131 @@
+================================================================================
+AREEBA FASHION — DOMAIN INSTALL (FULL PACKAGE)
+Products + images + settings included
+================================================================================
+
+Is ZIP me poori website hai:
+- PHP code + luxury theme
+- uploads/ (product images, logo, banners)
+- database/full-store-export.sql (categories, products, pages, settings)
+
+--------------------------------------------------------------------------------
+REQUIREMENTS (hosting)
+--------------------------------------------------------------------------------
+- PHP 8.0+ (8.1/8.2 recommended)
+- MySQL 5.7+ / MariaDB 10.3+
+- Extensions: PDO MySQL, mbstring, json, openssl, curl
+- Folders writable: config/, uploads/, install/
+
+--------------------------------------------------------------------------------
+STEP 1 — Upload
+--------------------------------------------------------------------------------
+1. ZIP extract karke `areeba` folder hosting pe upload karo
+   (public_html / www / domain root — jahan site chalani hai)
+2. Agar subdomain / subfolder pe chalana ho to us path pe extract karo
+   Example: public_html/  OR  public_html/shop/
+
+--------------------------------------------------------------------------------
+STEP 2 — Database banao + SQL import
+--------------------------------------------------------------------------------
+1. Hosting cPanel → MySQL → naya database + user banao (full privileges)
+2. phpMyAdmin kholo → us database ko select karo
+3. Import tab → file choose:
+     database/full-store-export.sql
+4. Import success hone do
+
+NOTE:
+- Dump me database name `areeba` ho sakta hai.
+  Agar aapka DB name alag hai (e.g. user_areeba):
+  - Import se pehle SQL me `USE \`areeba\`;` line ko apne DB name se change karo
+  - Ya phpMyAdmin me pehle apna DB select karke import karo (USE ignore ho jaye)
+
+--------------------------------------------------------------------------------
+STEP 3 — config.php banao
+--------------------------------------------------------------------------------
+1. File copy karo:
+     config/config.sample.php  →  config/config.php
+2. config/config.php edit karo:
+
+   'installed' => true,
+
+   'db' => [
+     'host' => 'localhost',          // hosting DB host
+     'port' => '3306',               // usually 3306 on live
+     'name' => 'YOUR_DB_NAME',
+     'user' => 'YOUR_DB_USER',
+     'pass' => 'YOUR_DB_PASSWORD',
+     'prefix' => 'af_',
+   ],
+
+   'app' => [
+     'url' => 'https://yourdomain.com',   // NO trailing slash
+     // subfolder example: 'https://yourdomain.com/shop'
+     'debug' => false,
+   ],
+
+   'security' => [
+     'auth_key' => 'RANDOM_LONG_STRING_CHANGE_THIS',
+   ],
+
+--------------------------------------------------------------------------------
+STEP 4 — Lock file
+--------------------------------------------------------------------------------
+File banao (empty bhi chalega):
+  install/installed.lock
+
+Iske baad /install/ redirect nahi karega.
+
+--------------------------------------------------------------------------------
+STEP 5 — Permissions
+--------------------------------------------------------------------------------
+uploads/ aur config/ writable honi chahiye (755 or 775 folders, 644 files).
+Product images ke liye uploads/products/ zaroori hai.
+
+--------------------------------------------------------------------------------
+STEP 6 — Admin login + Payment gateway
+--------------------------------------------------------------------------------
+1. Open:  https://yourdomain.com/admin/
+2. Local wala admin email/password use karo
+   (jo aapne MAMP pe set kiya tha)
+
+3. Admin → Settings me set karo:
+   - Store URL / phone / WhatsApp / address
+   - Razorpay Key + Secret (LIVE keys for production)
+   - Razorpay Enabled = ON
+   - COD Enabled = ON/OFF as needed
+   - Free shipping / shipping fee
+
+4. Test:
+   - Homepage products + images
+   - Product page
+   - Add to bag → Checkout → Razorpay/COD
+
+--------------------------------------------------------------------------------
+STEP 7 — Security (important)
+--------------------------------------------------------------------------------
+Install ke baad:
+- install/ folder delete kar do YA password protect karo
+- config/config.php web se directly accessible na ho (.htaccess already helps)
+- HTTPS (SSL) ON rakho
+- Razorpay LIVE keys use karo (test keys production pe mat chhodo)
+
+--------------------------------------------------------------------------------
+QUICK URLS
+--------------------------------------------------------------------------------
+Store:   https://yourdomain.com/
+Admin:   https://yourdomain.com/admin/
+Track:   https://yourdomain.com/track-order
+Sitemap: https://yourdomain.com/sitemap.xml
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+- Blank page → PHP version / error log check (debug temporarily true)
+- Images missing → uploads/ folder upload hui ya nahi
+- DB error → config.php credentials
+- Payment fail → Razorpay live keys + site URL https match
+- 404 on pretty URLs → Apache mod_rewrite ON + .htaccess allowed
+
+================================================================================
+Package built for domain handoff — Areeba Fashion
+================================================================================

@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteRule ^/?admin/?$ /admin/index.php [L,QSA]
+RewriteRule ^/?install/?$ /install/index.php [L,QSA]
+RewriteRule ^/?feeds/google-merchant\.xml$ /feeds/google-merchant.php [L,QSA]
+RewriteRule ^/?sitemap\.xml$ /sitemap.php [L,QSA]
+RewriteRule ^/?robots\.txt$ /robots.php [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^/?(.*)$ /index.php?route=$1 [L,QSA]
